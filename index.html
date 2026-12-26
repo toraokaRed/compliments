@@ -3,19 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Комплименты</title>
+    <title>Поздравления</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html, body {
-            height: 100%;
-            overflow: hidden;
-        }
-
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { height: 100%; overflow: hidden; }
         body {
             display: flex;
             justify-content: center;
@@ -24,8 +15,6 @@
             font-family: 'Arial Black', 'Impact', sans-serif;
             cursor: pointer;
         }
-
-        /* Пульсирующее свечение фона */
         body::before {
             content: '';
             position: absolute;
@@ -35,12 +24,81 @@
             pointer-events: none;
             z-index: 1;
         }
-
         @keyframes bgPulse {
             0%, 100% { opacity: 0.5; transform: scale(1); }
             50% { opacity: 1; transform: scale(1.1); }
         }
 
+        /* ===== Экран ввода имени ===== */
+        .intro {
+            position: relative;
+            z-index: 30;
+            text-align: center;
+            padding: 30px;
+            max-width: 90vw;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 22px;
+        }
+        .intro.hidden { display: none; }
+        .intro h1 {
+            font-size: clamp(1.4rem, 5vw, 3rem);
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            line-height: 1.2;
+            text-shadow: 0 0 15px #ff0064, 0 0 30px #ff0064, 0 0 60px #ff0064;
+            animation: introGlow 2.5s ease-in-out infinite;
+        }
+        @keyframes introGlow {
+            0%, 100% { text-shadow: 0 0 15px #ff0064, 0 0 30px #ff0064, 0 0 60px #ff0064; }
+            50% { text-shadow: 0 0 25px #ff0064, 0 0 50px #ff0064, 0 0 100px #ff0064; }
+        }
+        .intro input {
+            width: min(420px, 85vw);
+            padding: 16px 22px;
+            font-size: clamp(1rem, 3.5vw, 1.4rem);
+            font-family: inherit;
+            text-align: center;
+            color: #fff;
+            background: rgba(255, 255, 255, 0.08);
+            border: 2px solid #ff0064;
+            border-radius: 14px;
+            outline: none;
+            box-shadow: 0 0 15px rgba(255, 0, 100, 0.5), inset 0 0 15px rgba(255, 0, 100, 0.2);
+            transition: border-color 0.25s, box-shadow 0.25s;
+        }
+        .intro input::placeholder { color: rgba(255, 255, 255, 0.45); }
+        .intro input:focus {
+            border-color: #fff;
+            box-shadow: 0 0 25px #ff0064, inset 0 0 20px rgba(255, 0, 100, 0.35);
+        }
+        .intro button {
+            padding: 16px 34px;
+            font-size: clamp(1rem, 3.5vw, 1.3rem);
+            font-family: inherit;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #fff;
+            background: linear-gradient(45deg, #ff0064, #ff9a00, #ff0064);
+            background-size: 200% 200%;
+            border: none;
+            border-radius: 14px;
+            cursor: pointer;
+            box-shadow: 0 0 20px #ff0064, 0 0 40px rgba(255, 0, 100, 0.6);
+            animation: btnShift 4s linear infinite;
+            transition: transform 0.15s;
+        }
+        .intro button:hover { transform: scale(1.05); }
+        .intro button:active { transform: scale(0.97); }
+        @keyframes btnShift {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+
+        /* ===== Основной текст ===== */
         .text-container {
             position: relative;
             z-index: 10;
@@ -48,7 +106,6 @@
             padding: 20px;
             max-width: 95vw;
         }
-
         .text {
             font-size: clamp(1.8rem, 9vw, 7rem);
             font-weight: 900;
@@ -61,7 +118,6 @@
             will-change: transform, opacity, text-shadow;
         }
 
-        /* Анимации появления */
         .anim-popIn {
             animation: popIn 1s cubic-bezier(0.34, 1.56, 0.64, 1) forwards,
                        glowPulse 2s ease-in-out 1s infinite,
@@ -104,61 +160,55 @@
         }
 
         @keyframes popIn {
-            0%   { opacity: 0; transform: scale(0.2) rotate(-15deg); }
-            60%  { opacity: 1; transform: scale(1.15) rotate(3deg); }
-            80%  { transform: scale(0.95) rotate(-2deg); }
+            0% { opacity: 0; transform: scale(0.2) rotate(-15deg); }
+            60% { opacity: 1; transform: scale(1.15) rotate(3deg); }
+            80% { transform: scale(0.95) rotate(-2deg); }
             100% { opacity: 1; transform: scale(1) rotate(0); }
         }
         @keyframes slideUp {
-            0%   { opacity: 0; transform: translateY(120%) scale(0.6); }
+            0% { opacity: 0; transform: translateY(120%) scale(0.6); }
             100% { opacity: 1; transform: translateY(0) scale(1); }
         }
         @keyframes flipIn {
-            0%   { opacity: 0; transform: perspective(800px) rotateX(90deg) scale(0.5); }
+            0% { opacity: 0; transform: perspective(800px) rotateX(90deg) scale(0.5); }
             100% { opacity: 1; transform: perspective(800px) rotateX(0) scale(1); }
         }
         @keyframes zoomBlur {
-            0%   { opacity: 0; transform: scale(3); filter: blur(20px); }
+            0% { opacity: 0; transform: scale(3); filter: blur(20px); }
             100% { opacity: 1; transform: scale(1); filter: blur(0); }
         }
         @keyframes dropIn {
-            0%   { opacity: 0; transform: translateY(-100vh) rotate(-25deg); }
-            70%  { opacity: 1; transform: translateY(10px) rotate(5deg); }
+            0% { opacity: 0; transform: translateY(-100vh) rotate(-25deg); }
+            70% { opacity: 1; transform: translateY(10px) rotate(5deg); }
             100% { opacity: 1; transform: translateY(0) rotate(0); }
         }
         @keyframes rotateIn {
-            0%   { opacity: 0; transform: rotate(-720deg) scale(0.1); }
+            0% { opacity: 0; transform: rotate(-720deg) scale(0.1); }
             100% { opacity: 1; transform: rotate(0) scale(1); }
         }
         @keyframes bounceIn {
-            0%   { opacity: 0; transform: scale(0.1) translateY(-200px); }
-            50%  { opacity: 1; transform: scale(1.2) translateY(0); }
-            70%  { transform: scale(0.9) translateY(-20px); }
-            85%  { transform: scale(1.05) translateY(0); }
+            0% { opacity: 0; transform: scale(0.1) translateY(-200px); }
+            50% { opacity: 1; transform: scale(1.2) translateY(0); }
+            70% { transform: scale(0.9) translateY(-20px); }
+            85% { transform: scale(1.05) translateY(0); }
             100% { opacity: 1; transform: scale(1) translateY(0); }
         }
         @keyframes swingIn {
-            0%   { opacity: 0; transform: rotate(-45deg) translateX(-100%) scale(0.5); transform-origin: top left; }
+            0% { opacity: 0; transform: rotate(-45deg) translateX(-100%) scale(0.5); transform-origin: top left; }
             100% { opacity: 1; transform: rotate(0) translateX(0) scale(1); transform-origin: top left; }
         }
 
         @keyframes glowPulse {
             0%, 100% { text-shadow: 0 0 10px var(--c1), 0 0 20px var(--c1), 0 0 40px var(--c1), 0 0 80px var(--c1); }
-            50%      { text-shadow: 0 0 20px var(--c1), 0 0 40px var(--c1), 0 0 80px var(--c1), 0 0 160px var(--c1); }
+            50% { text-shadow: 0 0 20px var(--c1), 0 0 40px var(--c1), 0 0 80px var(--c1), 0 0 160px var(--c1); }
         }
         @keyframes floaty {
             0%, 100% { transform: translateY(0) scale(1); }
-            50%      { transform: translateY(-15px) scale(1.03); }
+            50% { transform: translateY(-15px) scale(1.03); }
         }
 
         /* Частицы */
-        .particles {
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
-            overflow: hidden;
-            z-index: 2;
-        }
+        .particles { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 2; }
         .particle {
             position: absolute;
             border-radius: 50%;
@@ -166,20 +216,14 @@
             will-change: transform, opacity;
         }
         @keyframes rise {
-            0%   { transform: translateY(100vh) scale(0); opacity: 0; }
-            10%  { opacity: 1; transform: translateY(90vh) scale(1); }
-            90%  { opacity: 1; }
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            10% { opacity: 1; transform: translateY(90vh) scale(1); }
+            90% { opacity: 1; }
             100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
         }
 
         /* Конфетти */
-        .confetti-layer {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 20;
-            overflow: hidden;
-        }
+        .confetti-layer { position: fixed; inset: 0; pointer-events: none; z-index: 20; overflow: hidden; }
         .confetti {
             position: absolute;
             top: -20px;
@@ -189,7 +233,7 @@
             animation: confettiFall linear forwards;
         }
         @keyframes confettiFall {
-            0%   { transform: translateY(-20px) rotate(0) rotateY(0); opacity: 1; }
+            0% { transform: translateY(-20px) rotate(0) rotateY(0); opacity: 1; }
             100% { transform: translateY(110vh) rotate(720deg) rotateY(1440deg); opacity: 0.9; }
         }
 
@@ -212,72 +256,153 @@
             z-index: 15;
             will-change: transform, opacity;
         }
+
+        /* Кнопка смены имени */
+        .change-name {
+            position: fixed;
+            top: 14px;
+            right: 14px;
+            z-index: 40;
+            padding: 10px 18px;
+            font-family: inherit;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            color: #fff;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 0, 100, 0.7);
+            border-radius: 10px;
+            cursor: pointer;
+            backdrop-filter: blur(4px);
+            box-shadow: 0 0 12px rgba(255, 0, 100, 0.45);
+            transition: background 0.2s, transform 0.15s;
+            display: none;
+        }
+        .change-name:hover { background: rgba(255, 0, 100, 0.25); transform: scale(1.04); }
+        .change-name.visible { display: block; }
     </style>
 </head>
 <body>
     <div class="particles" id="particles"></div>
     <div class="confetti-layer" id="confettiLayer"></div>
+
+    <!-- Экран ввода имени -->
+    <div class="intro" id="intro">
+        <h1>Привет, счастливчик!<br>Введи своё имя, чтобы получить поздравления!</h1>
+        <input type="text" id="nameInput" placeholder="Твоё имя..." maxlength="30" autocomplete="off">
+        <button id="startBtn">Получить поздравления</button>
+    </div>
+
+    <!-- Основной экран -->
     <div class="text-container">
         <div class="text" id="text"></div>
     </div>
 
+    <button class="change-name" id="changeNameBtn">Сменить имя</button>
+
     <script>
-        // ============ КОМПЛИМЕНТЫ (40 штук) ============
+        // ============ ФРАЗЫ (можно дополнять/менять) ============
+        // {name} заменяется на введённое имя.
         const compliments = [
-            "руся иди нахуй",
-            "руся ты долбоёб",
-            "руся ты конченый",
-            "руся сдохни",
-            "руся ты уёбок",
-            "руся ты пидор",
-            "руся ты дебил",
-            "руся ты мразь",
-            "руся ты гандон",
-            "руся ты хуйло",
-            "руся ты чмо",
-            "руся ты козёл",
-            "руся ты мудак",
-            "руся ты отброс",
-            "руся ты гнида",
-            "руся ты ублюдок",
-            "руся ты кретин",
-            "руся ты идиот",
-            "руся ты тварь",
-            "руся ты вонючка",
-            "руся ты плесень",
-            "руся ты червяк",
-            "руся ты таракан",
-            "руся ты крыса",
-            "руся ты паразит",
-            "руся ты ничтожество",
-            "руся ты позор",
-            "руся ты тупорылый",
-            "руся ты пустоголовый",
-            "руся ты бесполезный",
-            "руся ты мерзкий",
-            "руся ты жалкий",
-            "руся ты мерзопакостный",
-            "руся ты дегенерат",
-            "руся ты олигофрен",
-            "руся ты придурок",
-            "руся ты обмудок",
-            "руся ты выблядок",
-            "руся иди нахуй ещё раз",
-            "руся ты хуже всех"
+            "{name} иди нахуй",
+            "{name} ты долбоёб",
+            "{name} ты конченый",
+            "{name} сдохни",
+            "{name} ты уёбок",
+            "{name} ты пидор",
+            "{name} ты дебил",
+            "{name} ты мразь",
+            "{name} ты гандон",
+            "{name} ты хуйло",
+            "{name} ты чмо",
+            "{name} ты козёл",
+            "{name} ты мудак",
+            "{name} ты отброс",
+            "{name} ты гнида",
+            "{name} ты ублюдок",
+            "{name} ты кретин",
+            "{name} ты идиот",
+            "{name} ты тварь",
+            "{name} ты вонючка",
+            "{name} ты плесень",
+            "{name} ты червяк",
+            "{name} ты таракан",
+            "{name} ты крыса",
+            "{name} ты паразит",
+            "{name} ты ничтожество",
+            "{name} ты позор",
+            "{name} ты тупорылый",
+            "{name} ты пустоголовый",
+            "{name} ты бесполезный",
+            "{name} ты мерзкий",
+            "{name} ты жалкий",
+            "{name} ты мерзопакостный",
+            "{name} ты дегенерат",
+            "{name} ты олигофрен",
+            "{name} ты придурок",
+            "{name} ты обмудок",
+            "{name} ты выблядок",
+            "{name} иди нахуй ещё раз",
+            "{name} ты хуже всех",
+            "{name} ты кусок дерьма",
+            "{name} ты мусор",
+            "{name} ты отрыжка",
+            "{name} ты гной",
+            "{name} ты помойка",
+            "{name} ты клоака",
+            "{name} ты урод",
+            "{name} ты уёбище",
+            "{name} ты чудовище",
+            "{name} ты исчадие ада",
+            "{name} ты ошибка природы",
+            "{name} ты бракованный",
+            "{name} ты недоделанный",
+            "{name} ты недоносок",
+            "{name} ты пиздюк",
+            "{name} ты шлюха",
+            "{name} ты шалавa",
+            "{name} ты проститутка",
+            "{name} ты манда",
+            "{name} ты пизда",
+            "{name} ты ебанат",
+            "{name} ты еблан",
+            "{name} ты долбанутый",
+            "{name} ты чокнутый",
+            "{name} ты псих",
+            "{name} ты шизофреник",
+            "{name} ты тупица",
+            "{name} ты дурачок",
+            "{name} ты лох",
+            "{name} ты лошара",
+            "{name} ты неудачник",
+            "{name} ты днище",
+            "{name} ты ноль без палочки",
+            "{name} ты пустое место",
+            "{name} ты никто",
+            "{name} ты отстой",
+            "{name} ты позорище",
+            "{name} ты стыд и срам",
+            "{name} ты убожество",
+            "{name} ты калека",
+            "{name} ты инвалид мозга",
+            "{name} ты безмозглый",
+            "{name} ты тупоголовый",
+            "{name} ты кретиноид",
+            "{name} иди проспись",
+            "{name} закрой рот",
+            "{name} исчезни",
+            "{name} проваливай",
+            "{name} не позорься"
         ];
 
-        // ============ АНИМАЦИИ ============
         const animations = [
             'anim-popIn', 'anim-slideUp', 'anim-flipIn', 'anim-zoomBlur',
             'anim-dropIn', 'anim-rotateIn', 'anim-bounceIn', 'anim-swingIn'
         ];
 
-        // ============ УТИЛИТЫ ============
         const rand = (min, max) => Math.random() * (max - min) + min;
         const randInt = (min, max) => Math.floor(rand(min, max + 1));
         const pick = arr => arr[randInt(0, arr.length - 1)];
 
-        // Яркий насыщенный цвет
         function randomBrightColor() {
             const hue = randInt(0, 360);
             const sat = randInt(85, 100);
@@ -285,11 +410,10 @@
             return `hsl(${hue}, ${sat}%, ${light}%)`;
         }
 
-        // ============ ЧАСТИЦЫ ФОНА ============
+        // ============ ЧАСТИЦЫ ============
         (function initParticles() {
             const container = document.getElementById('particles');
-            const count = 35;
-            for (let i = 0; i < count; i++) {
+            for (let i = 0; i < 35; i++) {
                 const p = document.createElement('div');
                 p.className = 'particle';
                 const size = rand(2, 6);
@@ -311,11 +435,9 @@
                 const c = document.createElement('div');
                 c.className = 'confetti';
                 const color = randomBrightColor();
-                const w = rand(6, 14);
-                const h = rand(8, 20);
                 c.style.left = rand(-5, 100) + '%';
-                c.style.width = w + 'px';
-                c.style.height = h + 'px';
+                c.style.width = rand(6, 14) + 'px';
+                c.style.height = rand(8, 20) + 'px';
                 c.style.background = color;
                 c.style.boxShadow = `0 0 8px ${color}`;
                 if (Math.random() > 0.5) c.style.borderRadius = '50%';
@@ -323,18 +445,15 @@
                 c.style.animationDuration = duration + 's';
                 c.style.animationDelay = rand(0, 1.2) + 's';
                 layer.appendChild(c);
-                // Удаляем после завершения
                 setTimeout(() => c.remove(), (duration + 1.5) * 1000);
             }
         }
 
         // ============ САЛЮТ ============
-        function spawnFirework(x, y, color) {
+        function spawnFirework(x, y) {
             const sparkCount = randInt(25, 45);
-            const baseColor = color || randomBrightColor();
             const hueBase = randInt(0, 360);
 
-            // Вспышка
             const flash = document.createElement('div');
             flash.className = 'firework';
             flash.style.left = x + 'px';
@@ -351,7 +470,6 @@
             });
             setTimeout(() => flash.remove(), 900);
 
-            // Искры
             for (let i = 0; i < sparkCount; i++) {
                 const s = document.createElement('div');
                 s.className = 'spark';
@@ -359,7 +477,6 @@
                 const distance = rand(80, 220);
                 const dx = Math.cos(angle) * distance;
                 const dy = Math.sin(angle) * distance;
-
                 const sparkColor = `hsl(${(hueBase + randInt(-30, 30) + 360) % 360}, 100%, ${randInt(55, 75)}%)`;
                 s.style.left = x + 'px';
                 s.style.top = y + 'px';
@@ -368,7 +485,6 @@
                 s.style.boxShadow = `0 0 10px ${sparkColor}, 0 0 20px ${sparkColor}`;
                 s.style.transform = 'translate(-50%, -50%)';
                 s.style.transition = `transform ${rand(0.8, 1.4)}s cubic-bezier(0.1, 0.7, 0.3, 1), opacity 1.2s ease-out`;
-
                 document.body.appendChild(s);
                 requestAnimationFrame(() => {
                     s.style.transform = `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(0.3)`;
@@ -389,76 +505,127 @@
             }
         }
 
-        // ============ ПОКАЗ КОМПЛИМЕНТА ============
+        // ============ СОСТОЯНИЕ ============
         const textEl = document.getElementById('text');
+        const introEl = document.getElementById('intro');
+        const nameInput = document.getElementById('nameInput');
+        const startBtn = document.getElementById('startBtn');
+        const changeNameBtn = document.getElementById('changeNameBtn');
+
         let lastIndex = -1;
         let busy = false;
+        let started = false;
+        let currentName = 'счастливчик';
+        let fwInterval = null;
+        let nextTimer = null;
 
+        // ============ ПОКАЗ ФРАЗЫ ============
         function showRandomCompliment() {
-            if (busy) return;
+            if (busy || !started) return;
             busy = true;
 
-            // Выбираем случайный комплимент (не тот же, что был)
             let idx;
             do {
                 idx = randInt(0, compliments.length - 1);
             } while (idx === lastIndex && compliments.length > 1);
             lastIndex = idx;
 
-            const phrase = compliments[idx];
+            const phrase = compliments[idx].replace(/\{name\}/g, currentName);
             const anim = pick(animations);
-
-            // Случайные цвета: основной + дополнительный для свечения
             const c1 = randomBrightColor();
             const c2 = randomBrightColor();
 
-            // Сброс анимаций
             textEl.className = 'text';
             textEl.style.opacity = '0';
             textEl.textContent = phrase;
 
-            // Градиентный текст
             textEl.style.background = `linear-gradient(45deg, ${c1}, ${c2}, ${c1})`;
             textEl.style.backgroundSize = '200% 200%';
             textEl.style.webkitBackgroundClip = 'text';
             textEl.style.backgroundClip = 'text';
             textEl.style.color = 'transparent';
             textEl.style.webkitTextFillColor = 'transparent';
-            // Свечение через переменную
             textEl.style.setProperty('--c1', c1);
 
-            // Форсируем reflow
             void textEl.offsetWidth;
-
-            // Ставим анимацию
             textEl.classList.add(anim);
 
-            // Эффекты
             spawnConfetti(randInt(60, 100));
             launchFireworks();
 
-            // Периодические салюты во время показа
-            const fwInterval = setInterval(() => {
+            if (fwInterval) clearInterval(fwInterval);
+            fwInterval = setInterval(() => {
                 if (Math.random() > 0.4) launchFireworks();
             }, 1200);
 
-            // Через 5 секунд — следующий
-            setTimeout(() => {
+            if (nextTimer) clearTimeout(nextTimer);
+            nextTimer = setTimeout(() => {
                 clearInterval(fwInterval);
+                fwInterval = null;
                 busy = false;
                 showRandomCompliment();
             }, 5000);
         }
 
-        // Клик — мгновенно следующий
+        // ============ СТАРТ ============
+        function startShow(name) {
+            currentName = (name && name.trim()) ? name.trim() : 'счастливчик';
+            try { localStorage.setItem('complimentName', currentName); } catch (e) {}
+
+            started = true;
+            busy = false;
+            introEl.classList.add('hidden');
+            changeNameBtn.classList.add('visible');
+
+            // Сброс возможных старых таймеров
+            if (fwInterval) { clearInterval(fwInterval); fwInterval = null; }
+            if (nextTimer) { clearTimeout(nextTimer); nextTimer = null; }
+
+            showRandomCompliment();
+        }
+
+        // ============ КНОПКА СТАРТА ============
+        startBtn.addEventListener('click', () => {
+            startShow(nameInput.value);
+        });
+        nameInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') startShow(nameInput.value);
+        });
+
+        // ============ СМЕНА ИМЕНИ ============
+        changeNameBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            started = false;
+            busy = false;
+            if (fwInterval) { clearInterval(fwInterval); fwInterval = null; }
+            if (nextTimer) { clearTimeout(nextTimer); nextTimer = null; }
+            textEl.className = 'text';
+            textEl.textContent = '';
+            textEl.style.opacity = '0';
+            introEl.classList.remove('hidden');
+            changeNameBtn.classList.remove('visible');
+            nameInput.value = currentName === 'счастливчик' ? '' : currentName;
+            nameInput.focus();
+        });
+
+        // ============ КЛИК ПО ЭКРАНУ ============
         document.body.addEventListener('click', () => {
+            if (!started) return;
             if (busy) {
                 busy = false;
+                if (fwInterval) { clearInterval(fwInterval); fwInterval = null; }
+                if (nextTimer) { clearTimeout(nextTimer); nextTimer = null; }
+                showRandomCompliment();
             }
         });
 
-        // Поехали!
-        showRandomCompliment();
+        // ============ АВТОПОДСТАНОВКА ИМЕНИ ============
+        try {
+            const saved = localStorage.getItem('complimentName');
+            if (saved) nameInput.value = saved;
+        } catch (e) {}
+
+        nameInput.focus();
     </script>
 </body>
 </html>
